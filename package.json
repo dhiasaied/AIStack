@@ -1,0 +1,16 @@
+{
+  "name": "aistack",
+  "version": "1.0.0",
+  "description": "AIStack - Annuaire des Outils d'Intelligence Artificielle",
+  "scripts": {
+    "build": "tailwindcss -i ./assets/styles/app.css -o ./public/build/app.css --minify",
+    "watch": "tailwindcss -i ./assets/styles/app.css -o ./public/build/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.13.1"
+  }
+}

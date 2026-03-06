@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AI Categories - AIStack{% endblock %}
+
+{% block body %}
+    <section class="section-modern">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-4 text-primary">
+                    AI Tool Categories
+                </h1>
+                <p class="lead text-secondary">
+                    Explore all available artificial intelligence tool categories
+                </p>
+            </div>
+
+            <div class="row g-4">
+                {% for categoriePrincipale, sousCategories in categories %}
+                    <div class="col-12">
+                        <div class="card card-3d">
+                            <div class="card-body p-4">
+                                <h2 class="h3 fw-bold mb-4 d-flex align-items-center">
+                                    <span class="bg-primary rounded me-3" style="width: 4px; height: 32px;"></span>
+                                    {{ categoriePrincipale }}
+                                </h2>
+                                <div class="row g-3">
+                                    {% for sousCategorie in sousCategories %}
+                                        <div class="col-12 col-sm-6 col-lg-4">
+                                            <a href="{{ path('app_home', {categorie: sousCategorie}) }}" 
+                                               class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light text-decoration-none hover-card border border-transparent">
+                                                <i class="bi bi-arrow-right text-primary"></i>
+                                                <span class="text-dark fw-medium">
+                                                    {{ sousCategorie }}
+                                                </span>
+                                            </a>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .hover-card {
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+        .hover-card:hover {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+            border-color: var(--primary-color) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+        .hover-card:hover .text-primary,
+        .hover-card:hover .text-dark,
+        .hover-card:hover i {
+            color: white !important;
+        }
+        [data-bs-theme="dark"] .hover-card {
+            background-color: var(--bg-dark-light) !important;
+            border-color: var(--border-color) !important;
+        }
+        [data-bs-theme="dark"] .hover-card .text-dark {
+            color: var(--text-primary) !important;
+        }
+        [data-bs-theme="dark"] .hover-card:hover {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+    </style>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AI Tutorials - AIStack{% endblock %}
+
+{% block body %}
+    <section class="section-modern">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-4 text-primary">
+                    AI Tutorials
+                </h1>
+                <p class="lead text-secondary">
+                    Learn to master artificial intelligence tools with our detailed guides
+                </p>
+            </div>
+
+            <!-- Galerie de tutoriels -->
+            <div class="row g-4 mb-5">
+                {% set tutoriels = [
+                    { image: 'tutoriels _1.png', title: 'Tutorial 1', description: 'Complete guide to get started with AI' },
+                    { image: 'tutoriels _2.png', title: 'Tutorial 2', description: 'Master text generation tools' },
+                    { image: 'tutoriels_3.jpg', title: 'Tutorial 3', description: 'Creating images with AI' },
+                    { image: 'tutoriels_4.jpg', title: 'Tutorial 4', description: 'Automation with AI assistants' },
+                    { image: 'tutoriels_6.png', title: 'Tutorial 6', description: 'Optimizing your workflow with AI' },
+                    { image: 'tutoriels_7.png', title: 'Tutorial 7', description: 'Integrating AI tools into your projects' },
+                    { image: 'tutoriels_8.jpg', title: 'Tutorial 8', description: 'Advanced prompt engineering techniques' },
+                    { image: 'tutoriels_9.jpg', title: 'Tutorial 9', description: 'Data analysis and processing with AI' },
+                    { image: 'tutoriels_10.jpg', title: 'Tutorial 10', description: 'Best practices and pro tips' }
+                ] %}
+                
+                {% for tutoriel in tutoriels %}
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card card-3d h-100 tutoriel-card">
+                            <div class="position-relative overflow-hidden" style="height: 250px;">
+                                <img src="{{ asset('assets/' ~ tutoriel.image) }}" 
+                                     alt="{{ tutoriel.title }}" 
+                                     class="w-100 h-100 object-fit-cover"
+                                     style="transition: transform 0.3s ease;">
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text text-secondary flex-grow-1 mb-3">
+                                    {{ tutoriel.description }}
+                                </p>
+                                <button class="btn btn-primary btn-modern w-100" onclick="openTutoriel('{{ tutoriel.image }}')">
+                                    <i class="bi bi-play-circle me-2"></i>View Tutorial
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal pour afficher les tutoriels en grand -->
+    <div class="modal fade" id="tutorielModal" tabindex="-1" aria-labelledby="tutorielModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tutorielModalLabel">Tutorial</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <img id="tutorielImage" src="" alt="Tutorial" class="w-100">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .tutoriel-card:hover img {
+            transform: scale(1.1);
+        }
+        .object-fit-cover {
+            object-fit: cover;
+        }
+        .tutoriel-card {
+            transition: all 0.3s ease;
+        }
+        .tutoriel-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+
+    <script>
+        function openTutoriel(imageName) {
+            const modal = new bootstrap.Modal(document.getElementById('tutorielModal'));
+            const imagePath = '{{ asset("assets/") }}' + imageName;
+            document.getElementById('tutorielImage').src = imagePath;
+            modal.show();
+        }
+    </script>
+{% endblock %}

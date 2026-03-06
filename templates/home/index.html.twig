@@ -1,0 +1,253 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home - AIStack{% endblock %}
+
+{% block body %}
+    <!-- Hero Section Moderne -->
+    <section class="hero-modern">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate-fade-in-up">
+                    <h1 class="display-4 fw-bold mb-4 text-primary">
+                        Discover Artificial Intelligence
+                    </h1>
+                    <p class="lead text-secondary mb-4">
+                        The most comprehensive directory of AI tools. Find the perfect tool for your needs in just a few clicks.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{{ path('app_categories') }}" class="btn btn-primary btn-modern">
+                            <i class="bi bi-grid-3x3-gap me-2"></i>Explore Categories
+                        </a>
+                        <a href="{{ path('app_top10') }}" class="btn btn-secondary btn-modern">
+                            <i class="bi bi-trophy me-2"></i>View Top 10
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                    <div class="d-flex justify-content-center gap-4 flex-wrap">
+                        <i class="bi bi-robot icon-3d icon-3d-primary" style="font-size: 5rem;"></i>
+                        <i class="bi bi-cpu-fill icon-3d icon-3d-secondary" style="font-size: 5rem;"></i>
+                        <i class="bi bi-lightning-charge-fill icon-3d icon-3d-warning" style="font-size: 5rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtres Moderne -->
+    <section class="section-modern">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="{{ path('app_home') }}" 
+                   class="btn {{ typeFilter == 'all' ? 'btn-primary btn-modern' : 'btn-outline-primary btn-modern' }}">
+                    <i class="bi bi-grid me-2"></i>All
+                </a>
+                <a href="{{ path('app_home', {type: 'gratuite'}) }}" 
+                   class="btn {{ typeFilter == 'gratuite' ? 'btn-success btn-modern' : 'btn-outline-success btn-modern' }}">
+                    <i class="bi bi-check-circle me-2"></i>Free AI
+                </a>
+                <a href="{{ path('app_home', {type: 'freemium'}) }}" 
+                   class="btn {{ typeFilter == 'freemium' ? 'btn-info btn-modern' : 'btn-outline-info btn-modern' }}">
+                    <i class="bi bi-star me-2"></i>Freemium
+                </a>
+                <a href="{{ path('app_home', {type: 'payante'}) }}" 
+                   class="btn {{ typeFilter == 'payante' ? 'btn-warning btn-modern' : 'btn-outline-warning btn-modern' }}">
+                    <i class="bi bi-credit-card me-2"></i>Paid
+                </a>
+                <a href="{{ path('app_home', {type: 'essai'}) }}" 
+                   class="btn {{ typeFilter == 'essai' ? 'btn-danger btn-modern' : 'btn-outline-danger btn-modern' }}">
+                    <i class="bi bi-clock me-2"></i>Free Trial
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grille d'outils IA Moderne -->
+    <section class="section-modern section-modern-alt">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-tools icon-3d icon-3d-primary me-2"></i>
+                    Artificial Intelligence Tools
+                </h2>
+                <p class="text-secondary lead">Discover our selection of AI tools</p>
+            </div>
+            <div class="grid-modern">
+                {% for outil in outils %}
+                    <div class="card card-3d h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                {% if outil.logo %}
+                                    <img src="{{ outil.logo }}" alt="{{ outil.nom }}" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                {% else %}
+                                    <div class="rounded-3 bg-primary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                        {{ outil.nom|slice(0, 1)|upper }}
+                                    </div>
+                                {% endif %}
+                                <span class="badge badge-modern 
+                                    {% if outil.type == 'Free' %}bg-success
+                                    {% elseif outil.type == 'Freemium' %}bg-info
+                                    {% elseif outil.type == 'Paid' %}bg-warning
+                                    {% else %}bg-danger
+                                    {% endif %} text-white">
+                                    {{ outil.type }}
+                                </span>
+                            </div>
+                            <h3 class="card-title fw-bold mb-3">{{ outil.nom }}</h3>
+                            <p class="card-text text-secondary flex-grow-1 mb-4" style="min-height: 60px;">
+                                {{ outil.description|default('Description not available')|slice(0, 100) }}...
+                            </p>
+                            <a href="{{ outil.lien }}" target="_blank" rel="noopener noreferrer" 
+                               class="btn btn-primary btn-modern w-100">
+                                <i class="bi bi-box-arrow-up-right me-2"></i>Visit Site
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-inbox icon-3d icon-3d-secondary" style="font-size: 4rem;"></i>
+                        <p class="text-secondary mt-3">No tools found for this filter.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Plateformes populaires Moderne -->
+    <section class="section-modern">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-star-fill icon-3d icon-3d-warning me-2"></i>
+                    Popular Platforms
+                </h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                {% for plateforme in plateformes %}
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card card-3d text-center h-100">
+                            <div class="card-body">
+                                <img src="{{ plateforme.logo }}" alt="{{ plateforme.nom }}" 
+                                     class="mb-3" style="width: 80px; height: 80px; object-fit: contain;">
+                                <h6 class="fw-bold">{{ plateforme.nom }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Bloc EXPLOREZ PLUS Moderne -->
+    <section class="section-modern" style="background-color: var(--primary-color); color: white;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <i class="bi bi-rocket-takeoff icon-3d" style="font-size: 4rem; color: white; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));"></i>
+                    <h2 class="display-4 fw-bold mb-4 mt-4">EXPLORE MORE POSSIBILITIES WITH AI</h2>
+                    <p class="lead mb-5" style="opacity: 0.9;">
+                        Discover how artificial intelligence can transform your work, creativity, and productivity. 
+                        Thousands of tools await you.
+                    </p>
+                    <a href="{{ path('app_categories') }}" class="btn btn-light btn-modern btn-lg">
+                        <i class="bi bi-arrow-right-circle me-2"></i>Discover
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Les Meilleures IA du Moment Moderne -->
+    <section class="section-modern section-modern-alt">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-fire icon-3d icon-3d-danger me-2"></i>
+                    Best AI Tools Right Now
+                </h2>
+                <p class="text-secondary lead">All the best AI solutions in one place</p>
+            </div>
+            <div class="grid-modern">
+                {% for outil in meilleuresIA %}
+                    <div class="card card-3d h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                {% if outil.logo %}
+                                    <img src="{{ outil.logo }}" alt="{{ outil.nom }}" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                {% else %}
+                                    <div class="rounded-3 bg-primary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                        {{ outil.nom|slice(0, 1)|upper }}
+                                    </div>
+                                {% endif %}
+                                <span class="badge bg-primary badge-modern">
+                                    <i class="bi bi-star-fill me-1"></i>Popular
+                                </span>
+                            </div>
+                            <h3 class="card-title fw-bold mb-3">{{ outil.nom }}</h3>
+                            <p class="card-text text-secondary flex-grow-1 mb-4" style="min-height: 60px;">
+                                {{ outil.description|default('Description not available')|slice(0, 100) }}...
+                            </p>
+                            <a href="{{ outil.lien }}" target="_blank" rel="noopener noreferrer" 
+                               class="btn btn-primary btn-modern w-100">
+                                <i class="bi bi-box-arrow-up-right me-2"></i>Visit Site
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Pourquoi venir sur cet annuaire IA ? Moderne -->
+    <section class="section-modern">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-question-circle icon-3d icon-3d-primary me-2"></i>
+                    Why Use This AI Directory?
+                </h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <i class="bi bi-folder2-open icon-3d icon-3d-primary" style="font-size: 4rem;"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3">Centralization</h3>
+                            <p class="text-secondary">
+                                All AI tools in one place. No need to search everywhere, find the perfect tool in just a few clicks.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <i class="bi bi-funnel icon-3d icon-3d-info" style="font-size: 4rem;"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3">Filter by Categories and Price</h3>
+                            <p class="text-secondary">
+                                Easily filter by category, price, and type. Find exactly what you need.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="mb-4">
+                                <i class="bi bi-book icon-3d icon-3d-success" style="font-size: 4rem;"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3">Tutorials and Guides</h3>
+                            <p class="text-secondary">
+                                Access detailed tutorials and practical guides to master each AI tool.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

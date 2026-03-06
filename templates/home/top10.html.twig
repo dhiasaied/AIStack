@@ -1,0 +1,306 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Top 10 - AIStack{% endblock %}
+
+{% block body %}
+    <!-- Hero Section Top 10 -->
+    <section class="hero-modern" style="background: linear-gradient(135deg, var(--primary-color) 0%, #6f42c1 100%); color: white; padding: 80px 0;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <i class="bi bi-trophy-fill icon-3d" style="font-size: 5rem; color: #ffd700; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));"></i>
+                    <h1 class="display-3 fw-bold mb-4 mt-4">Top 10 AI Tools</h1>
+                    <p class="lead mb-4" style="opacity: 0.95;">
+                        Discover the most popular and high-performing artificial intelligence tools right now. 
+                        A rigorous selection based on usage, performance, and user satisfaction.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <span class="badge bg-light text-primary px-3 py-2" style="font-size: 0.9rem;">
+                            <i class="bi bi-star-fill me-1"></i>Premium Selection
+                        </span>
+                        <span class="badge bg-light text-primary px-3 py-2" style="font-size: 0.9rem;">
+                            <i class="bi bi-people-fill me-1"></i>Usage-Based
+                        </span>
+                        <span class="badge bg-light text-primary px-3 py-2" style="font-size: 0.9rem;">
+                            <i class="bi bi-graph-up-arrow me-1"></i>Regularly Updated
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistiques Section -->
+    <section class="section-modern">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-tools icon-3d icon-3d-primary mb-3" style="font-size: 2.5rem;"></i>
+                            <h3 class="fw-bold text-primary mb-2">{{ outils|length }}+</h3>
+                            <p class="text-secondary mb-0">Selected Tools</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-globe icon-3d icon-3d-info mb-3" style="font-size: 2.5rem;"></i>
+                            <h3 class="fw-bold text-info mb-2">100%</h3>
+                            <p class="text-secondary mb-0">Tested and Verified</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-star-fill icon-3d icon-3d-warning mb-3" style="font-size: 2.5rem;"></i>
+                            <h3 class="fw-bold text-warning mb-2">Top</h3>
+                            <p class="text-secondary mb-0">Premium Quality</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-arrow-repeat icon-3d icon-3d-success mb-3" style="font-size: 2.5rem;"></i>
+                            <h3 class="fw-bold text-success mb-2">Monthly</h3>
+                            <p class="text-secondary mb-0">Update</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top 10 Outils Section -->
+    <section class="section-modern section-modern-alt">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-list-ol icon-3d icon-3d-primary me-2"></i>
+                    AI Tools Ranking
+                </h2>
+                <p class="text-secondary lead">The best artificial intelligence tools ranked by popularity and performance</p>
+            </div>
+
+            <div class="row g-4">
+                {% for outil in outils %}
+                    <div class="col-lg-6">
+                        <div class="card card-3d h-100 position-relative">
+                            <!-- Badge de position -->
+                            <div class="position-absolute top-0 start-0 m-3">
+                                <span class="badge bg-primary badge-modern" style="font-size: 1.2rem; padding: 0.5rem 0.75rem;">
+                                    <i class="bi bi-trophy-fill me-1"></i>#{{ loop.index }}
+                                </span>
+                            </div>
+                            
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-start gap-4 mb-3">
+                                    <!-- Logo ou Initiale -->
+                                    <div class="flex-shrink-0">
+                                        {% if outil.logo %}
+                                            <img src="{{ outil.logo }}" alt="{{ outil.nom }}" 
+                                                 class="rounded-3 shadow-sm" 
+                                                 style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--primary-color);">
+                                        {% else %}
+                                            <div class="rounded-3 bg-primary d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" 
+                                                 style="width: 80px; height: 80px; font-size: 2rem; border: 2px solid var(--primary-color);">
+                                                {{ outil.nom|slice(0, 1)|upper }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <!-- Informations principales -->
+                                    <div class="flex-grow-1">
+                                        <h3 class="card-title fw-bold mb-2" style="font-size: 1.5rem;">{{ outil.nom }}</h3>
+                                        
+                                        <!-- Badges Type et Catégorie -->
+                                        <div class="d-flex flex-wrap gap-2 mb-3">
+                                            <span class="badge badge-modern 
+                                                {% if outil.type == 'Free' %}bg-success
+                                                {% elseif outil.type == 'Freemium' %}bg-info
+                                                {% elseif outil.type == 'Paid' %}bg-warning
+                                                {% else %}bg-danger
+                                                {% endif %} text-white">
+                                                <i class="bi bi-{% if outil.type == 'Free' %}gift{% elseif outil.type == 'Freemium' %}star{% elseif outil.type == 'Paid' %}credit-card{% else %}clock{% endif %}-fill me-1"></i>
+                                                {{ outil.type }}
+                                            </span>
+                                            {% if outil.categorie %}
+                                                <span class="badge bg-secondary badge-modern">
+                                                    <i class="bi bi-tag-fill me-1"></i>{{ outil.categorie }}
+                                                </span>
+                                            {% endif %}
+                                            {% if outil.plateforme %}
+                                                <span class="badge bg-dark badge-modern">
+                                                    <i class="bi bi-building me-1"></i>{{ outil.plateforme }}
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Description -->
+                                <p class="card-text text-secondary mb-4" style="line-height: 1.6;">
+                                    {{ outil.description|default('Description not available. This artificial intelligence tool is part of our selection of the best AI tools right now.') }}
+                                </p>
+                                
+                                <!-- Actions -->
+                                <div class="d-flex gap-2">
+                                    <a href="{{ outil.lien }}" target="_blank" rel="noopener noreferrer" 
+                                       class="btn btn-primary btn-modern flex-grow-1">
+                                        <i class="bi bi-box-arrow-up-right me-2"></i>Visit Site
+                                    </a>
+                                    <button class="btn btn-outline-secondary btn-modern" 
+                                            onclick="navigator.share && navigator.share({title: '{{ outil.nom }}', text: '{{ outil.description|default('')|slice(0, 100) }}', url: '{{ outil.lien }}'})"
+                                            title="Share">
+                                        <i class="bi bi-share-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-inbox icon-3d icon-3d-secondary" style="font-size: 4rem;"></i>
+                        <p class="text-secondary mt-3">No tools available at the moment.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Répartition par Catégories -->
+    <section class="section-modern">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-pie-chart icon-3d icon-3d-info me-2"></i>
+                    Distribution by Categories
+                </h2>
+                <p class="text-secondary lead">Discover the diversity of AI tools in our Top 10</p>
+            </div>
+            
+            <div class="row g-3">
+                {% set categories = {} %}
+                {% for outil in outils %}
+                    {% set categorie = outil.categorie|default('Others') %}
+                    {% if categories[categorie] is not defined %}
+                        {% set categories = categories|merge({(categorie): 1}) %}
+                    {% else %}
+                        {% set categories = categories|merge({(categorie): categories[categorie] + 1}) %}
+                    {% endif %}
+                {% endfor %}
+                
+                {% for categorie, count in categories %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-3d h-100">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="fw-bold mb-1">{{ categorie }}</h6>
+                                        <small class="text-secondary">{{ count }} tool{{ count > 1 ? 's' : '' }}</small>
+                                    </div>
+                                    <div class="text-primary" style="font-size: 2rem;">
+                                        <i class="bi bi-tag-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Répartition par Type -->
+    <section class="section-modern section-modern-alt">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-wallet2 icon-3d icon-3d-success me-2"></i>
+                    Distribution by Pricing Type
+                </h2>
+                <p class="text-secondary lead">Find the tool that fits your budget</p>
+            </div>
+            
+            <div class="row g-4">
+                {% set types = {} %}
+                {% for outil in outils %}
+                    {% set type = outil.type|default('Others') %}
+                    {% if types[type] is not defined %}
+                        {% set types = types|merge({(type): 1}) %}
+                    {% else %}
+                        {% set types = types|merge({(type): types[type] + 1}) %}
+                    {% endif %}
+                {% endfor %}
+                
+                {% for type, count in types %}
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card card-3d text-center h-100">
+                            <div class="card-body p-4">
+                                <i class="bi bi-{% if type == 'Free' %}gift{% elseif type == 'Freemium' %}star{% elseif type == 'Paid' %}credit-card{% else %}clock{% endif %}-fill icon-3d 
+                                    {% if type == 'Free' %}icon-3d-success
+                                    {% elseif type == 'Freemium' %}icon-3d-info
+                                    {% elseif type == 'Paid' %}icon-3d-warning
+                                    {% else %}icon-3d-danger
+                                    {% endif %} mb-3" style="font-size: 3rem;"></i>
+                                <h4 class="fw-bold mb-2">{{ count }}</h4>
+                                <p class="text-secondary mb-0">{{ type }}</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Pourquoi ce Top 10 ? -->
+    <section class="section-modern">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-question-circle icon-3d icon-3d-primary me-2"></i>
+                    How is this ranking established?
+                </h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-graph-up-arrow icon-3d icon-3d-primary mb-3" style="font-size: 3rem;"></i>
+                            <h4 class="fw-bold mb-3">Popularity</h4>
+                            <p class="text-secondary">
+                                Based on the number of active users and community engagement around each tool.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-star-fill icon-3d icon-3d-warning mb-3" style="font-size: 3rem;"></i>
+                            <h4 class="fw-bold mb-3">Performance</h4>
+                            <p class="text-secondary">
+                                Evaluation of result quality, speed, and reliability of each AI solution.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-3d text-center h-100">
+                        <div class="card-body p-4">
+                            <i class="bi bi-people-fill icon-3d icon-3d-info mb-3" style="font-size: 3rem;"></i>
+                            <h4 class="fw-bold mb-3">Satisfaction</h4>
+                            <p class="text-secondary">
+                                Analysis of user feedback, reviews, and overall satisfaction for each tool.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
